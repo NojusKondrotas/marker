@@ -1,7 +1,9 @@
 <script lang="ts">
 	import NotePreview from "@/components/app/note-preview/NotePreview.svelte";
 	import { isMenuLayerActive, MenuLayers, unregisterAllMenus, unregisterMenu } from "@/shared/menu_manager.svelte";
-	import NotesStore from "@/stores/NotesStore";
+
+    const { data } = $props();
+    const notes = $derived(data.notes);
 
     function handleStrayClick(e: MouseEvent) {
         e.stopPropagation();
@@ -19,7 +21,7 @@
     <main
         class="py-[20%] h-full overflow-y-auto scrollbar-hide gap-y-60 flex flex-col items-center"
     >
-        {#each $NotesStore as note (note.id)}
+        {#each notes as note (note.id)}
             <NotePreview {...note} style={4} />
         {/each}
     </main>
