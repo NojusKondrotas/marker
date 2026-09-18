@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Input from "@/components/ui/input/input.svelte";
 	import { hexToHSV, hsvToHex } from "@/shared/color_utils";
+	import type { Vector2D } from "@/shared/numeric_utils";
 	import { onMount } from "svelte";
 	import type { FormEventHandler } from "svelte/elements";
 
@@ -38,14 +39,14 @@
             onInput(hex);
     }
 
-    function updateHue(pos: {x: number, y: number }) {
-        hue = Math.round(pos.x * 360);
+    function updateHue(pos: Vector2D) {
+        hue = Math.round(pos[0] * 360);
         updateHex()
     }
 
-    function updateSatVal(pos: {x: number, y: number }) {
-        sat = pos.x;
-        val = 1 - pos.y;
+    function updateSatVal(pos: Vector2D) {
+        sat = pos[0];
+        val = 1 - pos[1];
         updateHex();
     }
 
@@ -60,7 +61,7 @@
         }
     }
 
-    function positionThumb(e: PointerEvent, axis: 'x' | 'both') {
+    function positionThumb(e: PointerEvent, axis: 'x' | 'both'): Vector2D | null {
         if (!isThumbDown) return null;
         
         const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -72,7 +73,7 @@
             thumb.style.top = `${y}px`;
         thumb.style.left = `${x}px`;
 
-        return { x: x / rect.width, y: y / rect.height };
+        return [x / rect.width, y / rect.height];
     }
 
     function toggleSatValThumb(e: PointerEvent, toggle: boolean) {
