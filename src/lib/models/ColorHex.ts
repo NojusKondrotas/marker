@@ -1,4 +1,4 @@
-import { isValidColorHex } from "@/shared/utils";
+import { isValidColorHex } from "@/shared/color_utils";
 
 export default class ColorHex {
     hex: string;

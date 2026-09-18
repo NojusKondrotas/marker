@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Input from "@/components/ui/input/input.svelte";
-	import { hexToHSV, hsvToHex } from "@/shared/utils";
+	import { hexToHSV, hsvToHex } from "@/shared/color_utils";
 	import { onMount } from "svelte";
 	import type { FormEventHandler } from "svelte/elements";
 
