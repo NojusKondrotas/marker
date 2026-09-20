@@ -57,12 +57,19 @@ export async function load() {
         [3, 3] as Vector2D
     ));
 
-    notes.sort((a, b) => {
+    const notesSortedX = notes.toSorted((a, b) => {
+        const xDiff = a.tabularCoordinates[0] - b.tabularCoordinates[0];
+        if (xDiff != 0)
+            return xDiff;
+        return a.tabularCoordinates[1] - b.tabularCoordinates[1];
+    });
+    const notesSortedY = notes.toSorted((a, b) => {
         const yDiff = a.tabularCoordinates[1] - b.tabularCoordinates[1];
         if (yDiff != 0)
             return yDiff;
         return a.tabularCoordinates[0] - b.tabularCoordinates[0];
     });
+
     NotesStore.set(notes);
-    return { notes };
+    return { notes, notesSortedX, notesSortedY };
 }

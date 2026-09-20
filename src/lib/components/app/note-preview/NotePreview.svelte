@@ -62,7 +62,13 @@
     }
 </script>
 
-<div class="flex w-fit h-fit">
+<div
+    style="
+        grid-column-start: {props.correctedTabularCoordinates[0]};
+        grid-row-start: {props.correctedTabularCoordinates[1]};
+    "
+    class="flex w-fit h-fit
+">
     <aside class="mr-1.5 w-max flex flex-col gap-y-2">
         <NotePreviewAgent id="{props.id}-colorid-menuagent" onclick={(e: Event) => onClickMenu(e, Menus.ColorId)} type="squareOff" />
         <NotePreviewAgent type="copy" />

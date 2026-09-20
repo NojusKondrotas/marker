@@ -10,6 +10,7 @@ export default class NotePreview {
     highlights: NoteHighlight[];
     content: string;
     tabularCoordinates: Vector2D;
+    correctedTabularCoordinates: Vector2D;
 
     constructor(id: string, colors: NoteColorId[], titles: NoteTitle[], highlights: NoteHighlight[], content: string,
                 tabularCoordinates: Vector2D) {
@@ -19,5 +20,6 @@ export default class NotePreview {
         this.highlights = highlights;
         this.content = content.slice(0, 300);
         this.tabularCoordinates = tabularCoordinates;
+        this.correctedTabularCoordinates = tabularCoordinates;
     }
 }
