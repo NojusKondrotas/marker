@@ -1,11 +1,21 @@
 <script lang="ts">
 	import NotePreview from "@/components/app/note-preview/NotePreview.svelte";
 	import { isMenuLayerActive, MenuLayers, unregisterAllMenus, unregisterMenu } from "@/shared/menu_manager.svelte";
+	import NotesStore from "@/stores/NotesStore.js";
 
-    const { data } = $props();
-    const notes = $derived(data.notes);
-    const notesSortedX = $derived(data.notesSortedX);
-    const notesSortedY = $derived(data.notesSortedY);
+    const notes = $derived($NotesStore);
+    const notesSortedX = $derived(notes.toSorted((a, b) => {
+        const xDiff = a.tabularCoordinates[0] - b.tabularCoordinates[0];
+        if (xDiff != 0)
+            return xDiff;
+        return a.tabularCoordinates[1] - b.tabularCoordinates[1];
+    }));
+    const notesSortedY = $derived(notes.toSorted((a, b) => {
+        const yDiff = a.tabularCoordinates[1] - b.tabularCoordinates[1];
+        if (yDiff != 0)
+            return yDiff;
+        return a.tabularCoordinates[0] - b.tabularCoordinates[0];
+    }));
 
     const compressed = $derived.by(() => {
         let prevRawX = notesSortedX[0]?.tabularCoordinates[0],

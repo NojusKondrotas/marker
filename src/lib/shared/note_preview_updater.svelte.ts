@@ -15,10 +15,11 @@ export function removeColor(id: string, colorIdx: number): boolean {
     const colors = [...note.colors];
     colors.splice(colorIdx, 1);
 
+    const newAllNotes = [...allNotes];
     const newNote = { ...note, colors };
-    allNotes[noteIdx] = newNote;
+    newAllNotes[noteIdx] = newNote;
 
-    NotesStore.set(allNotes);
+    NotesStore.set(newAllNotes);
     return true;
 }
 
@@ -34,10 +35,11 @@ export function addColor(id: string): boolean {
         return false;
     colors.push(new NoteColorId(new ColorHex('f25004')));
 
+    const newAllNotes = [...allNotes];
     const newNote = { ...note, colors };
-    allNotes[noteIdx] = newNote;
+    newAllNotes[noteIdx] = newNote;
 
-    NotesStore.set(allNotes);
+    NotesStore.set(newAllNotes);
     return true;
 }
 
@@ -54,10 +56,11 @@ export function updateColor(id: string, colorIdx: number, colorHex: string): boo
         i === colorIdx ? new NoteColorId(new ColorHex(colorHex), c.id) : c
     );
 
+    const newAllNotes = [...allNotes];
     const newNote = { ...note, colors };
-    allNotes[noteIdx] = newNote;
+    newAllNotes[noteIdx] = newNote;
 
-    NotesStore.set(allNotes);
+    NotesStore.set(newAllNotes);
     return true;
 }
 
@@ -77,10 +80,11 @@ export function moveColorLeft(id: string, colorIdx: number): boolean {
         [colors[colorIdx - 1], colors[colorIdx]] = [colors[colorIdx], colors[colorIdx - 1]];
     }
 
+    const newAllNotes = [...allNotes];
     const newNote = { ...note, colors };
-    allNotes[noteIdx] = newNote;
+    newAllNotes[noteIdx] = newNote;
 
-    NotesStore.set(allNotes);
+    NotesStore.set(newAllNotes);
     return true;
 }
 
@@ -100,9 +104,10 @@ export function moveColorRight(id: string, colorIdx: number) {
         [colors[colorIdx], colors[colorIdx + 1]] = [colors[colorIdx + 1], colors[colorIdx]];
     }
 
+    const newAllNotes = [...allNotes];
     const newNote = { ...note, colors };
-    allNotes[noteIdx] = newNote;
+    newAllNotes[noteIdx] = newNote;
 
-    NotesStore.set(allNotes);
+    NotesStore.set(newAllNotes);
     return true;
 }
