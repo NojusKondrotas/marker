@@ -82,7 +82,11 @@
     >
         {#each compressed.notes as note (note.note.id)}
             <NotePreview
-                {...note.note}
+                id={note.note.id}
+                colors={note.note.colors}
+                titles={note.note.titles}
+                highlights={note.note.highlights}
+                content={note.note.content}
                 correctedTabularCoordinates={note.correctedTabularCoordinates}
                 style={4}
             />
