@@ -1,5 +1,5 @@
 import ColorHex from "@/models/ColorHex";
-import NoteColorId from "@/models/NoteColorId";
+import NoteColorId from "@/models/NoteColorId.svelte";
 import NotesStore from "@/stores/NotesStore";
 import { get } from "svelte/store";
 

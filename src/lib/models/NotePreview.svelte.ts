@@ -1,5 +1,5 @@
 import type { Vector2D } from "@/shared/numeric_utils";
-import type NoteColorId from "./NoteColorId";
+import type NoteColorId from "./NoteColorId.svelte";
 import type NoteHighlight from "./NoteHighlight";
 import type NoteTitle from "./NoteTitle";
 

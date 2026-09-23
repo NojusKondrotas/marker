@@ -9,7 +9,7 @@
 	import { moveColorLeft, moveColorRight, removeColor, updateColor } from "@/shared/note_preview_updater.svelte";
 	import { tick } from "svelte";
 	import { isMenuRegistered, MenuLayers, registerMenu, unregisterMenu } from "@/shared/menu_manager.svelte";
-	import type NoteColorId from "@/models/NoteColorId";
+	import type NoteColorId from "@/models/NoteColorId.svelte";
 	import ColorPicker from "@/components/app/global/ColorPicker.svelte";
 
     type Props = InstanceType<typeof NoteColorId> & {
@@ -25,7 +25,7 @@
     let isColorPickerVisible = $derived(isMenuRegistered(MenuLayers.NoteColorIdMenu, props.id));
     let colorPickerPos = $state({ top: 0, left: 0 });
 
-    let rawHex = $state(props.hex.hex);
+    let rawHex = $derived(props.hex.hex);
     let colorHex = $derived('#' + rawHex);
 
     function handleColorInput(newHex: string) {
