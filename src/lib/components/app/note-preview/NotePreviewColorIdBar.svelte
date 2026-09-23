@@ -4,24 +4,20 @@
 	import ItemDescription from "@/components/ui/item/item-description.svelte";
 	import Item from "@/components/ui/item/item.svelte";
 	import type NotePreview from "@/models/NotePreview.svelte";
+	import NotePreviewColorIdAgent from "./menus/color-ids/NotePreviewColorIdAgent.svelte";
 
     interface Props {
+        id: string;
+        noteId: string;
         colors: InstanceType<typeof NotePreview>['colors'];
     }
     const props: Props = $props();
 </script>
 
-<section class="flex flex-wrap gap-y-2 gap-x-3 h-fit items-center">
-    {#each props.colors as color (color.id)}
+<section id={props.id} class="flex flex-wrap gap-y-2 gap-x-3 h-fit items-center">
+    {#each props.colors as color, idx (color.id)}
     <div class="flex flex-col justify-between h-full">
-        <Button style="background-color: {color.hex.toString()};" class="w-4 h-4 active:not-aria-[haspopup]:translate-y-0" size="icon" variant="outline"></Button>
-        <Item class="p-0">
-            <ItemContent>
-                <ItemDescription class="text-[0.65rem] cursor-default">
-                    {color.hex.toString()}
-                </ItemDescription>
-            </ItemContent>
-        </Item>
+        <NotePreviewColorIdAgent {...color} {idx} noteId={props.noteId}></NotePreviewColorIdAgent>
     </div>
     {/each}
 </section>
