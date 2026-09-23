@@ -12,7 +12,7 @@
 	import type NotePreview from "@/models/NotePreview.svelte";
 	import type { Vector2D } from "@/shared/numeric_utils";
 
-    type Props = Omit<InstanceType<typeof NotePreview>, "tabularCoordinates"> & { correctedTabularCoordinates: Vector2D, style: number };
+    type Props = Omit<InstanceType<typeof NotePreview>, "tabularCoordinates"> & { correctedTabularCoordinates: Vector2D };
     const props: Props = $props();
 
     const Menus = Object.freeze({

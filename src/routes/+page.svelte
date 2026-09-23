@@ -88,7 +88,6 @@
                 highlights={note.note.highlights}
                 content={note.note.content}
                 correctedTabularCoordinates={note.correctedTabularCoordinates}
-                style={4}
             />
         {/each}
     </main>
