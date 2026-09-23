@@ -12,14 +12,8 @@ export function removeColor(id: string, colorIdx: number): boolean {
     if (colorIdx < 0 || colorIdx >= note.colors.length)
         return false;
 
-    const colors = [...note.colors];
-    colors.splice(colorIdx, 1);
+    note.colors.splice(colorIdx, 1);
 
-    const newAllNotes = [...allNotes];
-    const newNote = { ...note, colors };
-    newAllNotes[noteIdx] = newNote;
-
-    NotesStore.set(newAllNotes);
     return true;
 }
 
@@ -30,16 +24,10 @@ export function addColor(id: string): boolean {
         return false;
     const note = allNotes[noteIdx];
 
-    const colors = [...note.colors];
-    if (colors.length === 18)
+    if (note.colors.length === 18)
         return false;
-    colors.push(new NoteColorId(new ColorHex('f25004')));
+    note.colors.push(new NoteColorId(new ColorHex('f25004')));
 
-    const newAllNotes = [...allNotes];
-    const newNote = { ...note, colors };
-    newAllNotes[noteIdx] = newNote;
-
-    NotesStore.set(newAllNotes);
     return true;
 }
 
@@ -49,18 +37,11 @@ export function updateColor(id: string, colorIdx: number, colorHex: string): boo
     if (noteIdx === -1)
         return false;
     const note = allNotes[noteIdx];
+
     if (colorIdx < 0 || colorIdx >= note.colors.length || colorHex.length != 6)
         return false;
+    note.colors[colorIdx].hex = new ColorHex(colorHex);
 
-    const colors = note.colors.map((c, i) =>
-        i === colorIdx ? new NoteColorId(new ColorHex(colorHex), c.id) : c
-    );
-
-    const newAllNotes = [...allNotes];
-    const newNote = { ...note, colors };
-    newAllNotes[noteIdx] = newNote;
-
-    NotesStore.set(newAllNotes);
     return true;
 }
 
@@ -73,18 +54,12 @@ export function moveColorLeft(id: string, colorIdx: number): boolean {
     if (colorIdx < 0 || colorIdx >= note.colors.length)
         return false;
 
-    const colors = [...note.colors];
     if (colorIdx === 0) {
-        colors.push(colors.shift()!);
+        note.colors.push(note.colors.shift()!);
     } else {
-        [colors[colorIdx - 1], colors[colorIdx]] = [colors[colorIdx], colors[colorIdx - 1]];
+        [note.colors[colorIdx - 1], note.colors[colorIdx]] = [note.colors[colorIdx], note.colors[colorIdx - 1]];
     }
 
-    const newAllNotes = [...allNotes];
-    const newNote = { ...note, colors };
-    newAllNotes[noteIdx] = newNote;
-
-    NotesStore.set(newAllNotes);
     return true;
 }
 
@@ -97,17 +72,11 @@ export function moveColorRight(id: string, colorIdx: number) {
     if (colorIdx < 0 || colorIdx >= note.colors.length)
         return false;
 
-    const colors = [...note.colors];
-    if (colorIdx === colors.length - 1) {
-        colors.splice(0, 0, colors.pop()!);
+    if (colorIdx === note.colors.length - 1) {
+        note.colors.splice(0, 0, note.colors.pop()!);
     } else {
-        [colors[colorIdx], colors[colorIdx + 1]] = [colors[colorIdx + 1], colors[colorIdx]];
+        [note.colors[colorIdx], note.colors[colorIdx + 1]] = [note.colors[colorIdx + 1], note.colors[colorIdx]];
     }
-
-    const newAllNotes = [...allNotes];
-    const newNote = { ...note, colors };
-    newAllNotes[noteIdx] = newNote;
-
-    NotesStore.set(newAllNotes);
+    
     return true;
 }

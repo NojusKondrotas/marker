@@ -9,7 +9,7 @@
 	import NotePreviewColorIdMenu from "./menus/color-ids/NotePreviewColorIdMenu.svelte";
 	import NotePreviewHighlightMenu from "./menus/highlights/NotePreviewHighlightMenu.svelte";
 	import NotePreviewTitleMenu from "./menus/titles/NotePreviewTitleMenu.svelte";
-	import type NotePreview from "@/models/NotePreview";
+	import type NotePreview from "@/models/NotePreview.svelte";
 
     type Props = InstanceType<typeof NotePreview> & { style: number };
     const props: Props = $props();

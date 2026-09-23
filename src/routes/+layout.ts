@@ -1,5 +1,5 @@
 import ColorHex from "@/models/ColorHex";
-import NotePreview from "@/models/NotePreview";
+import NotePreview from "@/models/NotePreview.svelte";
 import NoteColorId from "@/models/NoteColorId";
 import NoteHighlight from "@/models/NoteHighlight";
 import NoteTitle from "@/models/NoteTitle";

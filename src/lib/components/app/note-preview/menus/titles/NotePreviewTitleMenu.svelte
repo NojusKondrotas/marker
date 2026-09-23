@@ -2,7 +2,7 @@
 	import { onMount } from "svelte";
 	import NotePreviewTitleAgent from "./NotePreviewTitleAgent.svelte";
 	import { isMenuRegistered, MenuLayers } from "@/shared/menu_manager.svelte";
-	import type NotePreview from "@/models/NotePreview";
+	import type NotePreview from "@/models/NotePreview.svelte";
 
     interface Props {
         id: string;

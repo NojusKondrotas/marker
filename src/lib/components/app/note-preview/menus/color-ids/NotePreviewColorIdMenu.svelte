@@ -8,7 +8,7 @@
 	import ItemContent from "@/components/ui/item/item-content.svelte";
 	import { ItemDescription } from "@/components/ui/item";
 	import { addColor } from "@/shared/note_preview_updater.svelte";
-	import type NotePreview from "@/models/NotePreview";
+	import type NotePreview from "@/models/NotePreview.svelte";
 
     interface Props {
         id: string;

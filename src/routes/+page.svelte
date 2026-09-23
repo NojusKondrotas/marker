@@ -67,10 +67,14 @@
             grid-template-rows: repeat({compressed.rows}, max-content);
             grid-template-columns: repeat({compressed.columns}, max-content);
         "
-        class="py-[20%] h-full overflow-y-auto scrollbar-hide gap-60 grid items-center"
+        class="p-10 h-full overflow-y-auto scrollbar-hide gap-4 grid"
     >
-        {#each compressed.notes as note (note.id)}
-            <NotePreview {...note} style={4} />
+        {#each compressed.notes as note (note.note.id)}
+            <NotePreview
+                {...note.note}
+                correctedTabularCoordinates={note.correctedTabularCoordinates}
+                style={4}
+            />
         {/each}
     </main>
 </div>
