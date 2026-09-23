@@ -10,8 +10,9 @@
 	import NotePreviewHighlightMenu from "./menus/highlights/NotePreviewHighlightMenu.svelte";
 	import NotePreviewTitleMenu from "./menus/titles/NotePreviewTitleMenu.svelte";
 	import type NotePreview from "@/models/NotePreview.svelte";
+	import type { Vector2D } from "@/shared/numeric_utils";
 
-    type Props = InstanceType<typeof NotePreview> & { style: number };
+    type Props = Omit<InstanceType<typeof NotePreview>, "tabularCoordinates"> & { correctedTabularCoordinates: Vector2D, style: number };
     const props: Props = $props();
 
     const Menus = Object.freeze({
