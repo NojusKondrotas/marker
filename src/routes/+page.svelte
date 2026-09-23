@@ -1,6 +1,7 @@
 <script lang="ts">
 	import NotePreview from "@/components/app/note-preview/NotePreview.svelte";
 	import { isMenuLayerActive, MenuLayers, unregisterAllMenus, unregisterMenu } from "@/shared/menu_manager.svelte";
+	import type { Vector2D } from "@/shared/numeric_utils";
 	import NotesStore from "@/stores/NotesStore.js";
 
     const notes = $derived($NotesStore);
@@ -18,10 +19,16 @@
     }));
 
     const compressed = $derived.by(() => {
-        let prevRawX = notesSortedX[0]?.tabularCoordinates[0],
-            prevCorrectedX = notesSortedX[0]?.tabularCoordinates[0],
-            prevRawY = notesSortedY[0]?.tabularCoordinates[1],
-            prevCorrectedY = notesSortedY[0]?.tabularCoordinates[1];
+        if (notes.length === 0)
+            return { notes: [], rows: 0, columns: 0 };
+
+        const correctedX = new Map<string, number>();
+        const correctedY = new Map<string, number>();
+
+        let prevRawX = notesSortedX[0].tabularCoordinates[0],
+            prevCorrectedX = 1,
+            prevRawY = notesSortedY[0].tabularCoordinates[1],
+            prevCorrectedY = 1;
 
         notesSortedX.forEach(note => {
             const rawX = note.tabularCoordinates[0];
@@ -29,24 +36,28 @@
                 prevCorrectedX += 1;
             }
 
-            note.correctedTabularCoordinates[0] = prevCorrectedX;
+            correctedX.set(note.id, prevCorrectedX);
             prevRawX = rawX;
         });
 
-        notesSortedY.map(note => {
+        notesSortedY.forEach(note => {
             const rawY = note.tabularCoordinates[1];
             if (rawY - prevRawY >= 1) {
                 prevCorrectedY += 1;
             }
 
-            note.correctedTabularCoordinates[1] = prevCorrectedY;
+            correctedY.set(note.id, prevCorrectedY);
             prevRawY = rawY;
         });
 
-        const rows = notesSortedX[notesSortedX.length - 1].correctedTabularCoordinates[0],
-              columns = notesSortedY[notesSortedX.length - 1].correctedTabularCoordinates[1];
-
-        return { notes, rows, columns };
+        return {
+            notes: notes.map(note => ({
+                note,
+                correctedTabularCoordinates: [correctedX.get(note.id), correctedY.get(note.id)] as Vector2D
+            })),
+            rows: correctedY.get(notesSortedY[notesSortedY.length - 1].id),
+            columns: correctedX.get(notesSortedX[notesSortedX.length - 1].id)
+        };
     });
 
     function handleStrayClick(e: MouseEvent) {
