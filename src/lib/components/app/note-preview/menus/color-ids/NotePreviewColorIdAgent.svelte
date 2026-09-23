@@ -15,8 +15,8 @@
     type Props = InstanceType<typeof NoteColorId> & {
         idx: number,
         noteId: string,
-        onMove: (idx: number) => void,
-        onRemove: (idx: number) => void
+        onMove?: (idx: number) => void,
+        onRemove?: (idx: number) => void
     };
     const props: Props = $props();
 
@@ -39,7 +39,7 @@
 
         moveColorLeft(props.noteId, props.idx);
         await tick();
-        props.onMove(props.idx);
+        props.onMove?.(props.idx);
     }
 
     async function handleColorRight(e: MouseEvent) {
@@ -48,7 +48,7 @@
 
         moveColorRight(props.noteId, props.idx);
         await tick();
-        props.onMove(props.idx);
+        props.onMove?.(props.idx);
     }
 
     async function handleColorRemove(e: MouseEvent) {
@@ -56,7 +56,7 @@
         e.stopPropagation();
 
         removeColor(props.noteId, props.idx);
-        props.onRemove(props.idx);
+        props.onRemove?.(props.idx);
     }
 
     function handleColorUpdaterClick(e: MouseEvent) {
@@ -88,10 +88,12 @@
 {/if}
 <div id={props.id} class="flex flex-col justify-between h-full">
     <div class="flex flex-col gap-y-1">
-        <span class="flex h-4 gap-x-1">
-            <Button onclick={handleColorLeft} class="w-4 h-4 p-1.5 cursor-pointer transition-none" variant="outline" size="icon" ><ChevronLeft strokeWidth={1.5}/></Button>
-            <Button onclick={handleColorRight} class="w-4 h-4 p-1.5 cursor-pointer transition-none" variant="outline" size="icon" ><ChevronRight strokeWidth={1.5}/></Button>
-        </span>
+        {#if props.onMove}
+            <span class="flex h-4 gap-x-1">
+                <Button onclick={handleColorLeft} class="w-4 h-4 p-1.5 cursor-pointer transition-none" variant="outline" size="icon" ><ChevronLeft strokeWidth={1.5}/></Button>
+                <Button onclick={handleColorRight} class="w-4 h-4 p-1.5 cursor-pointer transition-none" variant="outline" size="icon" ><ChevronRight strokeWidth={1.5}/></Button>
+            </span>
+        {/if}
         <span class="flex h-4 gap-x-1">
             <span bind:this={colorInput} class="inline-block">
                 <Button
@@ -102,7 +104,9 @@
                     variant="outline"
                 ></Button>
             </span>
-            <Button onclick={handleColorRemove} class="w-4 h-4 p-1.5 cursor-pointer transition-none" variant="outline" size="icon" ><Minus strokeWidth={1.5}/></Button>
+            {#if props.onRemove}
+                <Button onclick={handleColorRemove} class="w-4 h-4 p-1.5 cursor-pointer transition-none" variant="outline" size="icon" ><Minus strokeWidth={1.5}/></Button>
+            {/if}
         </span>
     </div>
     <Item class="p-0">
