@@ -76,7 +76,7 @@
 <menu onclick={handleStrayClick} id={props.id} bind:this={colorIdMenu} class:invisible={!isMenuRegistered(MenuLayers.NoteMenu, props.id)} class="absolute invisible h-fit flex flex-row ms-1.5 gap-x-3.5 w-50 bg-white overflow-x-hidden border shadow-sm">
     {#each props.colors as color, idx (color.id)}
         <li class="p-1.5">
-            <NotePreviewColorIdAgent {...color} {idx} noteId={props.noteId} {onMove} {onRemove}></NotePreviewColorIdAgent>
+            <NotePreviewColorIdAgent {...color} id={color.id.concat('-coloridmenu')} {idx} noteId={props.noteId} {onMove} {onRemove}></NotePreviewColorIdAgent>
         </li>
     {/each}
     <li bind:this={addButton} class="p-1.5">

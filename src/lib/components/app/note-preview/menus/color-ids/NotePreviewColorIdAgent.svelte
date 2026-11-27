@@ -13,7 +13,8 @@
 	import ColorPicker from "@/components/app/global/ColorPicker.svelte";
 	import type ColorHex from "@/models/ColorHex";
 
-    type Props = InstanceType<typeof NoteColorId> & {
+    type Props = Omit<InstanceType<typeof NoteColorId>, 'id'> & {
+        id: string,
         idx: number,
         noteId: string,
         onMove?: (idx: number) => void,
