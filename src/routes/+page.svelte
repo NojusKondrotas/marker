@@ -3,6 +3,7 @@
 	import { isMenuLayerActive, MenuLayers, unregisterAllMenus, unregisterMenu } from "@/shared/menu_manager.svelte";
 	import type { Vector2D } from "@/shared/numeric_utils";
 	import NotesStore from "@/stores/NotesStore.js";
+	import { SvelteMap } from "svelte/reactivity";
 
     const notes = $derived($NotesStore);
     const notesSortedX = $derived(notes.toSorted((a, b) => {
@@ -22,8 +23,8 @@
         if (notes.length === 0)
             return { notes: [], rows: 0, columns: 0 };
 
-        const correctedX = new Map<string, number>();
-        const correctedY = new Map<string, number>();
+        const correctedX = new SvelteMap<string, number>();
+        const correctedY = new SvelteMap<string, number>();
 
         let prevRawX = notesSortedX[0].tabularCoordinates[0],
             prevCorrectedX = 1,
