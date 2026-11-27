@@ -11,6 +11,7 @@
 	import { isMenuRegistered, MenuLayers, registerMenu, unregisterMenu } from "@/shared/menu_manager.svelte";
 	import type NoteColorId from "@/models/NoteColorId.svelte";
 	import ColorPicker from "@/components/app/global/ColorPicker.svelte";
+	import type ColorHex from "@/models/ColorHex";
 
     type Props = InstanceType<typeof NoteColorId> & {
         idx: number,
@@ -25,11 +26,10 @@
     let isColorPickerVisible = $derived(isMenuRegistered(MenuLayers.NoteColorIdMenu, props.id));
     let colorPickerPos = $state({ top: 0, left: 0 });
 
-    let rawHex = $derived(props.hex.hex);
-    let colorHex = $derived('#' + rawHex);
+    let colorHex = $derived(props.hex);
 
-    function handleColorInput(newHex: string) {
-        rawHex = newHex;
+    function handleColorInput(newHex: ColorHex) {
+        colorHex = newHex;
         updateColor(props.noteId, props.idx, newHex);
     }
 
@@ -83,7 +83,7 @@
 
 {#if isColorPickerVisible}
     <div bind:this={colorPicker} style="position: fixed; top: {colorPickerPos.top}px; left: {colorPickerPos.left}px; z-index: 50;">
-        <ColorPicker bind:hex={rawHex} onInput={handleColorInput} />
+        <ColorPicker bind:hex={colorHex} onInput={handleColorInput} />
     </div>
 {/if}
 <div id={props.id} class="flex flex-col justify-between h-full">
@@ -98,7 +98,7 @@
             <span bind:this={colorInput} class="inline-block">
                 <Button
                     onclick={handleColorUpdaterClick}
-                    style="background-color: {colorHex};"
+                    style="background-color: {colorHex.toString()};"
                     class="w-4 h-4 cursor-pointer transition-none"
                     size="icon"
                     variant="outline"
@@ -112,7 +112,7 @@
     <Item class="p-0">
         <ItemContent>
             <ItemDescription class="text-[0.65rem] cursor-default">
-                {colorHex}
+                {colorHex.toString()}
             </ItemDescription>
         </ItemContent>
     </Item>

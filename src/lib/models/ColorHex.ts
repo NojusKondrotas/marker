@@ -1,17 +1,24 @@
 import { isValidColorHex } from "@/shared/color_utils";
 
 export default class ColorHex {
-    hex: string;
+    #hex: string;
     
     constructor(hex: string) {
-        this.hex = hex;
+        this.#hex = hex;
 
-        if (!isValidColorHex(this.hex)) {
-            this.hex = "ffffff";
+        if (!this.#hex.startsWith('#'))
+            this.#hex = '#' + this.#hex;
+        
+        if (!isValidColorHex(this.#hex)) {
+            this.#hex = "#f25004";
         }
     }
 
-    toString() {
-        return '#' + this.hex;
+    toString(): string {
+        return this.#hex;
+    }
+
+    toValue(): string {
+        return this.#hex.slice(1);
     }
 }

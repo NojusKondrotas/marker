@@ -1,14 +1,15 @@
 <script lang="ts">
 	import Input from "@/components/ui/input/input.svelte";
+	import ColorHex from "@/models/ColorHex";
 	import { hexToHSV, hsvToHex } from "@/shared/color_utils";
 	import type { Vector2D } from "@/shared/numeric_utils";
 	import { onMount } from "svelte";
 	import type { FormEventHandler } from "svelte/elements";
 
     let {
-        hex = $bindable('ffffff'),
+        hex = $bindable(new ColorHex('#f25004')),
         onInput,
-    }: { hex?: string, onInput?: (hex: string) => void } = $props();
+    }: { hex?: ColorHex, onInput?: (colorHex: ColorHex) => void } = $props();
 
     let thumbSatVal: HTMLElement, thumbHue: HTMLElement;
     let sat = $state(0), val = $state(0), hue = $state(0);
@@ -18,12 +19,10 @@
         syncFromHex(hex);
 	});
 
-    function syncFromHex(value: string) {
-        const converted = hexToHSV(value);
-        if (converted.hue === -1)
-            return;
+    function syncFromHex(colorHex: ColorHex) {
+        const converted = hexToHSV(colorHex);
 
-        hex = value;
+        hex = colorHex;
         hue = Math.round(converted.hue);
         sat = converted.sat;
         val = converted.val;
@@ -34,7 +33,7 @@
     }
 
     function updateHex() {
-        hex = hsvToHex(hue, sat, val).hex;
+        hex = hsvToHex(hue, sat, val);
         if (onInput)
             onInput(hex);
     }
@@ -99,7 +98,7 @@
     }
 
     const inputHex: FormEventHandler<HTMLInputElement> = (e) => {
-        syncFromHex(e.currentTarget.value);
+        syncFromHex(new ColorHex(e.currentTarget.value));
         if (onInput)
             onInput(hex);
     };
@@ -131,7 +130,7 @@
     </div>
     <div class="flex gap-x-0.5">
         <p class="h-fit text-sm cursor-default">#</p>
-        <Input class="p-0 h-fit" oninput={inputHex} value={hex} />
+        <Input class="p-0 h-fit" oninput={inputHex} value={hex.toValue()} />
     </div>
 </div>
 

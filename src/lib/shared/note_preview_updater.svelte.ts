@@ -31,16 +31,16 @@ export function addColor(id: string): boolean {
     return true;
 }
 
-export function updateColor(id: string, colorIdx: number, colorHex: string): boolean {
+export function updateColor(id: string, colorIdx: number, colorHex: ColorHex): boolean {
     const allNotes = get(NotesStore);
     const noteIdx = allNotes.findIndex((note) => note.id === id);
     if (noteIdx === -1)
         return false;
     const note = allNotes[noteIdx];
 
-    if (colorIdx < 0 || colorIdx >= note.colors.length || colorHex.length != 6)
+    if (colorIdx < 0 || colorIdx >= note.colors.length)
         return false;
-    note.colors[colorIdx].hex = new ColorHex(colorHex);
+    note.colors[colorIdx].hex = colorHex;
 
     return true;
 }

@@ -5,31 +5,13 @@ type RGB = { red: number, green: number, blue: number };
 const toHex = (n: number) => n.toString(16).padStart(2, '0');
 
 export function isValidColorHex(hex: string): boolean {
-    if (hex.length != 6)
-        return false;
-
-    const r = hex.slice(0, 2).toUpperCase();
-    const g = hex.slice(2, 4).toUpperCase();
-    const b = hex.slice(4, 6).toUpperCase();
-
-    if (((r[0] < '0' || r[0] > '9') && (r[0] < 'A' || r[0] > 'F'))
-        || ((r[1] < '0' || r[1] > '9') && (r[1] < 'A' || r[1] > 'F')))
-        return false;
-    if (((g[0] < '0' || g[0] > '9') && (g[0] < 'A' || g[0] > 'F'))
-        || ((g[1] < '0' || g[1] > '9') && (g[1] < 'A' || g[1] > 'F')))
-        return false;
-    if (((b[0] < '0' || b[0] > '9') && (b[0] < 'A' || b[0] > 'F'))
-        || ((b[1] < '0' || b[1] > '9') && (b[1] < 'A' || b[1] > 'F')))
-        return false;
-
-    return true;
+    if (!hex.startsWith('#'))
+        hex = '#' + hex;
+    return /^#[a-fA-F0-9]{6}$/.test(hex);
 }
 
-export function hexToHSV(hex: string): { hue: number, sat: number, val: number } {
-    if (!isValidColorHex(hex))
-        return { hue: -1, sat: -1, val : -1 };
-
-    const int = parseInt(hex, 16);
+export function hexToHSV(hex: ColorHex): { hue: number, sat: number, val: number } {
+    const int = parseInt(hex.toValue(), 16);
     const r = ((int >> 16) & 255) / 255;
     const g = ((int >> 8) & 255) / 255;
     const b = (int & 255) / 255;
@@ -54,7 +36,7 @@ export function hsvToHex(hue: number, sat: number, val: number): ColorHex {
         || sat < 0 || sat > 1
         || val < 0 || val > 1
     ) {
-        return new ColorHex('f25004');
+        return new ColorHex('#f25004');
     }
 
     const C = sat * val;
