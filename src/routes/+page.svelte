@@ -78,7 +78,7 @@
             grid-template-rows: repeat({compressed.rows}, max-content);
             grid-template-columns: repeat({compressed.columns}, max-content);
         "
-        class="p-10 h-full overflow-y-auto scrollbar-hide gap-4 grid"
+        class="p-10 h-full overflow-y-auto scrollbar-hide gap-x-[32px] gap-y-[76px] grid"
     >
         {#each compressed.notes as note (note.note.id)}
             <NotePreview

@@ -75,12 +75,12 @@
         <NotePreviewAgent type="copy" />
         <NotePreviewAgent type="trash" />
     </aside>
-    <Card class="note-preview w-[400px]">
+    <Card class="note-preview w-[400px] shadow ring-0 p-[4px]">
         <CardHeader>
-            <NotePreviewColorIdBar colors={props.colors} style={props.style} />
+            <NotePreviewColorIdBar id='{props.id}-colorid-bar' colors={props.colors} noteId={props.id} />
         </CardHeader>
         <CardContent>
-            <p class="text-2xl cursor-default line-clamp-3 text-ellipsis">{props.content}</p>
+            <p class="text-2xl text-justify cursor-default line-clamp-3 text-ellipsis">{props.content}</p>
         </CardContent>
     </Card>
     <aside class="ml-1.5 w-max flex flex-col gap-y-2">
