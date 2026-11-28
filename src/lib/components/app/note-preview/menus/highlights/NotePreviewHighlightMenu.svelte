@@ -70,7 +70,7 @@
         class="relative w-fit max-w-50 h-fit flex flex-row gap-x-3.5 bg-white overflow-x-hidden border shadow-sm"
         onclick={(e) => e.stopPropagation()}
     >
-        {#each props.highlights as highlight (highlight.offset)}
+        {#each props.highlights as highlight (highlight.id)}
             <li class="p-1.5">
                 <NotePreviewHighlightAgent {...highlight}></NotePreviewHighlightAgent>
             </li>
@@ -82,9 +82,9 @@
         class="relative w-fit h-fit max-h-50 flex flex-col bg-white overflow-y-hidden border shadow-sm"
         onclick={(e) => e.stopPropagation()}
     >
-        {#each props.highlights as highlight (highlight.offset)}
+        {#each props.highlights as highlight (highlight.id)}
             <li class="p-1.5">
-                <NotePreviewHighlightAgentOffset offset={highlight.offset}></NotePreviewHighlightAgentOffset>
+                <NotePreviewHighlightAgentOffset offset={highlight.offset} length={highlight.length}></NotePreviewHighlightAgentOffset>
             </li>
         {/each}
     </div>

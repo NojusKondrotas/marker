@@ -7,6 +7,6 @@
 </script>
 
 <div class="flex flex-col">
-    <NotePreviewHighlightAgentOffset offset={props.offset}></NotePreviewHighlightAgentOffset>
+    <NotePreviewHighlightAgentOffset offset={props.offset} length={props.length}></NotePreviewHighlightAgentOffset>
     <p class="text-lg cursor-default overflow-x-hidden text-nowrap w-full min-w-0">{props.contents}</p>
 </div>
